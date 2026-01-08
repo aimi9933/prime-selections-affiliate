@@ -1,0 +1,44 @@
+---
+import type { Offer } from '../data/offers';
+import OfferCard from './OfferCard.astro';
+
+interface Props {
+  title: string;
+  offers: Offer[];
+  categorySlug: string;
+}
+
+const { title, offers, categorySlug } = Astro.props;
+---
+
+<section class="py-12 border-b border-slate-100 last:border-0">
+  <div class="container-custom">
+    <div class="flex justify-between items-end mb-8">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold mb-2">{title}</h2>
+        <p class="text-slate-500">Top picks selected by our experts</p>
+      </div>
+      <a href={`/categories/${categorySlug.toLowerCase()}`} class="hidden md:flex items-center text-primary font-medium hover:text-blue-700">
+        View All
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5 ml-1">
+          <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
+        </svg>
+      </a>
+    </div>
+    
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {offers.slice(0, 3).map(offer => (
+        <OfferCard offer={offer} />
+      ))}
+    </div>
+    
+    <div class="mt-6 md:hidden text-center">
+      <a href={`/categories/${categorySlug.toLowerCase()}`} class="inline-flex items-center text-primary font-medium hover:text-blue-700">
+        View All {title}
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5 ml-1">
+          <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>

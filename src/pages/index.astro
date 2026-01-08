@@ -1,0 +1,76 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CategorySection from '../components/CategorySection.astro';
+import { offers, categories } from '../data/offers';
+
+// Group offers by category
+const offersByCategory = categories.reduce((acc, category) => {
+  acc[category] = offers.filter(o => o.category === category);
+  return acc;
+}, {} as Record<string, typeof offers>);
+---
+
+<Layout title="Home">
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-b from-blue-50 to-white py-16 md:py-24">
+    <div class="container-custom text-center">
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 mb-6 tracking-tight">
+        Smart Choices for a <span class="text-primary">Better Life</span>
+      </h1>
+      <p class="text-lg md:text-xl text-slate-600 mb-8 max-w-2xl mx-auto">
+        We test, review, and rate the best products and services so you can choose with confidence.
+      </p>
+      
+      <div class="flex flex-wrap justify-center gap-3 mb-12">
+        {categories.map(category => (
+          <a href={`/categories?category=${category}`} class="px-6 py-2 bg-white border border-slate-200 rounded-full text-slate-700 hover:border-primary hover:text-primary transition-colors shadow-sm font-medium">
+            {category}
+          </a>
+        ))}
+      </div>
+      
+      <div class="flex items-center justify-center gap-8 text-slate-400 text-sm font-medium uppercase tracking-wider">
+        <span class="flex items-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          Verified Reviews
+        </span>
+        <span class="flex items-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          Updated Daily
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <div class="space-y-4">
+    {categories.map(category => (
+      <CategorySection 
+        title={`Best in ${category}`} 
+        categorySlug={category}
+        offers={offersByCategory[category]} 
+      />
+    ))}
+  </div>
+
+  <!-- Trust Section -->
+  <section class="bg-slate-900 text-white py-20 mt-12">
+    <div class="container-custom text-center">
+      <h2 class="text-3xl font-bold mb-6">Why Millions Trust PrimeSelections</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto mt-12">
+        <div>
+          <div class="text-4xl font-bold text-primary mb-2">500+</div>
+          <p class="text-slate-400">Products Reviewed</p>
+        </div>
+        <div>
+          <div class="text-4xl font-bold text-primary mb-2">1M+</div>
+          <p class="text-slate-400">Monthly Readers</p>
+        </div>
+        <div>
+          <div class="text-4xl font-bold text-primary mb-2">100%</div>
+          <p class="text-slate-400">Editorial Independence</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

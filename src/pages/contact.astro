@@ -1,0 +1,82 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Contact Us">
+  <div class="container-custom py-12 max-w-4xl">
+    <h1 class="text-3xl font-bold mb-8">Contact Us</h1>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+      <div>
+        <p class="text-lg text-slate-600 mb-6">
+          Have a question about a product review? Want to suggest a category? Or just want to say hello? We'd love to hear from you.
+        </p>
+        
+        <div class="space-y-4">
+          <div class="flex items-start gap-4">
+            <div class="mt-1 bg-blue-50 p-2 rounded text-primary">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" /></svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-900">Email</h3>
+              <p class="text-slate-500">support@primeselections.com</p>
+              <p class="text-xs text-slate-400 mt-1">We typically reply within 24 hours.</p>
+            </div>
+          </div>
+          
+          <div class="flex items-start gap-4">
+             <div class="mt-1 bg-blue-50 p-2 rounded text-primary">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-900">Mailing Address</h3>
+              <p class="text-slate-500">
+                PrimeSelections Media<br>
+                2001 Market Street, Suite 2500<br>
+                San Francisco, CA 94114
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+        <h2 class="text-xl font-bold mb-4">Send us a message</h2>
+        <form id="contact-form" class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Name</label>
+            <input type="text" required class="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Your name" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Email</label>
+            <input type="email" required class="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="your@email.com" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Message</label>
+            <textarea rows="4" required class="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="How can we help?"></textarea>
+          </div>
+          <button type="submit" class="w-full py-2 px-4 bg-primary text-white font-medium rounded-md hover:bg-blue-600 transition-colors">
+            Send Message
+          </button>
+        </form>
+        <div id="contact-success" class="hidden mt-4 p-4 bg-green-50 text-green-700 rounded-lg text-sm text-center">
+          Thank you! Your message has been sent successfully.
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const form = document.getElementById('contact-form');
+  const successMsg = document.getElementById('contact-success');
+
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      // Simulate form submission
+      form.style.display = 'none';
+      if (successMsg) successMsg.classList.remove('hidden');
+    });
+  }
+</script>

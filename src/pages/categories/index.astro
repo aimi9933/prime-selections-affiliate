@@ -1,0 +1,29 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { categories, offers } from '../../data/offers';
+import OfferCard from '../../components/OfferCard.astro';
+---
+
+<Layout title="All Categories">
+  <div class="bg-slate-50 py-12">
+    <div class="container-custom text-center">
+      <h1 class="text-3xl md:text-4xl font-bold mb-6">Browse Categories</h1>
+      <div class="flex flex-wrap justify-center gap-4">
+        {categories.map(category => (
+          <a href={`/categories/${category.toLowerCase()}`} class="px-6 py-3 bg-white border border-slate-200 rounded-lg text-slate-700 hover:border-primary hover:text-primary transition-all shadow-sm font-medium text-lg">
+            {category}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="container-custom py-16">
+    <h2 class="text-2xl font-bold mb-8">All Top Picks</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {offers.map(offer => (
+        <OfferCard offer={offer} />
+      ))}
+    </div>
+  </div>
+</Layout>
